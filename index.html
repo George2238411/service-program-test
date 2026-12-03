@@ -237,7 +237,7 @@ function wkToday(){const n=new Date();return n.getFullYear()+'-'+String(n.getMon
 function wkDiff(a,b){const f=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};return f(a)-f(b)}
 function wkPl(p){return p?`<span class="pl${p=='نادي'?' n':''}">${p}</span>`:''}
 function wk(i){const W=D.wk,t=wkToday();if(i==null){i=W.findIndex(w=>w.d>=t);if(i<0)i=W.length-1}
-const w=W[i],df=wkDiff(w.d,t);const lab=df==0?'النهاردة':df==1?'بكرة':df>1?'الجمعة الجاية':'فات';
+const w=W[i],df=wkDiff(w.d,t);const lab=df==0?'النهاردة':df==1?'بكرة':df<0?'فات':df<=7?'الجمعة الجاية':'بعد '+AD(Math.round(df/7))+' أسابيع';
 let h=`<div class="wkh"><button id="wp" ${i<=0?'disabled':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="mid"><small>${lab}${df>1?'':''}</small><b>الجمعة ${wkDate(w.d)}</b></div><button id="wn" ${i>=W.length-1?'disabled':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>`;
 if(w.sp){h+=`<div class="wsp">${w.sp}<br>${wkPl(w.pl)}</div>`}else{
 if(w.bn)h+=`<div class="wbn">${w.bn}</div>`;
