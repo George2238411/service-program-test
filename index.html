@@ -117,6 +117,12 @@ th,td{padding:7px 5px}
 .wlg{flex-wrap:nowrap;gap:3px;justify-content:space-between}.wlg span{border-width:1px;padding:0 4px;white-space:nowrap;font-size:11px}
 .kk.kت{background:#8a5a00;color:#fff}
 .ksb div{font-size:14px}
+/* fixes11 */
+.wkc .ls{font-size:16px}
+.wkc>h3 .pl{font-size:18px;padding:3px 16px}
+.wlg span{cursor:pointer}
+.wi.hl{animation:hlp .55s ease-in-out 4;outline:3px solid #7a1f2e;outline-offset:1px}
+@keyframes hlp{50%{transform:scale(1.03);box-shadow:0 0 0 5px rgba(122,31,46,.35)}}
 </style></head><body>
 <header><button id="back" style="display:none">→</button><h1 id="t">برنامج الخدمة</h1></header><main id="m"></main>
 <script>
@@ -302,13 +308,13 @@ function wkPl(p){return p?`<span class="pl${p=='نادي'?' n':''}">${p}</span>`
 const TC={mass:['#fbd5b5','#e36c09','#5a2d00','قداس الأطفال'],party:['#d8e4bc','#77933c','#2d3d10','حفلة'],talk:['#e6b9b8','#c0504d','#5a1a19','ندوة'],pano:['#b9dbe6','#2f7f98','#0b3a47','بانوراما'],fast:['#8c8c8c','#404040','#fff','ختام الصوم / الجمعة العظيمة'],bible:['#f9f2a0','#b8a600','#4a4300','دراسة الكتاب']};
 function wkTy(x){const s=x.sp||'';return !s?'':s.includes('قداس')?'mass':s.includes('حفلة')?'party':s.includes('ندوة')?'talk':s.includes('بانوراما')?'pano':'fast'}
 function wkBib(x){if(x.sp)return false;if(x.a)return x.a[0]=='دراسة الكتاب المقدس'||x.b[0]=='دراسة الكتاب المقدس';return [x.y3,x.y4].some(y=>y.k=='c'?y.les=='دراسة الكتاب المقدس':y.s[1].a=='دراسة الكتاب')}
-function wkLeg(){return '<div class="wlg">'+Object.keys(TC).map(k=>`<span style="background:${TC[k][0]};border-color:${TC[k][1]};color:${TC[k][2]}">${TC[k][3].replace('ختام الصوم / الجمعة العظيمة','ختام الصوم')}</span>`).join('')+'</div>'}
+function wkLeg(){return '<div class="wlg">'+Object.keys(TC).map(k=>`<span data-t="${k}" role="button" style="background:${TC[k][0]};border-color:${TC[k][1]};color:${TC[k][2]}">${TC[k][3].replace('ختام الصوم / الجمعة العظيمة','ختام الصوم')}</span>`).join('')+'</div>'}
 function wkFrame(W,i,fn,title,body,rowtxt){const t=wkToday(),w=W[i],df=wkDiff(w.d,t);const lab=df==0?'النهاردة':df==1?'بكرة':df<0?'فات':df<=7?'الجمعة الجاية':'بعد '+AD(Math.round(df/7))+' أسابيع';
 const ar=(id,dis,p)=>`<button id="${id}" ${dis?'disabled':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></button>`;
 let h=`<div class="wkh">${ar('wp',i<=0,'M9 5l7 7-7 7')}<div class="mid"><small>${lab}</small><b>الجمعة ${wkDate(w.d)}</b></div>${ar('wn',i>=W.length-1,'M15 5l-7 7 7 7')}</div>`+body+'<div class="wl">كل الأسابيع</div>'+wkLeg();
 W.forEach((x,j)=>{const ty=wkTy(x),bi=wkBib(x),c=ty?TC[ty]:bi?TC.bible:null;const st=c?`background:${c[0]};border-right-color:${c[1]};color:${c[2]}`:'';
 h+=`<button class="wi${j==i?' on':''}${x.d<t?' past':''}" data-j="${j}" style="${st}"><span class="dd">${wkDate(x.d).replace(/ ٢٠٢[٦٧]$/,'')}</span><span class="tt">${x.x?'<i class="xt">مكمّل</i>':''}${x.m?'<i class="xt">محدّث</i>':''}${x.bn?'<b>'+x.bn+'</b><br>':''}${rowtxt(x)}</span></button>`});
-m.innerHTML=h;const to=k=>{stack.pop();stack.push([()=>fn(k),title]);show()};wn.onclick=()=>to(i+1);wp.onclick=()=>to(i-1);
+m.innerHTML=h;const to=k=>{stack.pop();stack.push([()=>fn(k),title]);show()};m.querySelectorAll('.wlg [data-t]').forEach(e=>e.onclick=()=>{const k=e.dataset.t,tt=wkToday();const j=W.findIndex(x=>x.d>=tt&&((wkTy(x)||(wkBib(x)?'bible':''))==k));m.querySelectorAll('.wlg+.xn.nn,.wl+.xn.nn').forEach(n=>n.remove());m.querySelectorAll('.wi.hl').forEach(n=>n.classList.remove('hl'));if(j<0){const n=document.createElement('div');n.className='xn nn';n.textContent='مفيش '+e.textContent+' جاي في الجدول';e.parentNode.after(n);setTimeout(()=>n.remove(),2500);return}const r=m.querySelector('.wi[data-j="'+j+'"]');r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.remove('hl');void r.offsetWidth;r.classList.add('hl');setTimeout(()=>r.classList.remove('hl'),2200)});wn.onclick=()=>to(i+1);wp.onclick=()=>to(i-1);
 m.querySelectorAll('.wi').forEach(e=>e.onclick=()=>{to(+e.dataset.j);scrollTo(0,0)})}
 function wkSp(w){const ty=wkTy(w),c=TC[ty];return `<div class="wsp" style="background:${c[0]};border-color:${c[1]};color:${c[2]}">${w.sp}${w.sp2?'<br><small>'+w.sp2+'</small>':''}${w.pl?'<br>'+wkPl(w.pl):''}</div>`}
 function wkNote(w){return (w.x?'<div class="xn">الأسبوع ده مكمّل بنفس النظام من عندنا، مش مقروء من الصورة. راجعه.</div>':'')+(w.m?'<div class="xn">الأسبوع ده محدّث من جدول "المنهج". صورة التفصيلي فيها ترتيب تاني للأسابيع دي. راجعه.</div>':'')}
