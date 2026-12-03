@@ -32,6 +32,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 6px;
 .kd{margin:10px 0;border-radius:14px;background:#2e6b3f}.kd>summary{list-style:none;cursor:pointer;color:#fff;font-weight:800;font-size:19px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.kd>summary::-webkit-details-marker{display:none}.kd>summary::after{content:'+';font-size:24px;line-height:1}.kd[open]>summary::after{content:'−'}.kd[open]{padding-bottom:8px}.kd>*:not(summary){margin-right:8px;margin-left:8px}
 .kd.kin{background:#4f8a5f;margin-top:8px}.kd.kin>summary{font-size:17px}.kd.kpg{background:#7a1f2e}.ksy{background:#c26a00}
 .kr.pg{border-right-color:#7a1f2e}.kr.pg .ref{background:#7a1f2e}.kx{font-weight:600;font-size:18px}.kd .kr,.kd .sy{font-weight:600;background:#f3f1ee;color:var(--ink)}
+.kchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.kchips button{border:0;border-radius:10px;background:#d9d1c3;font:inherit;font-weight:700;color:#7a1f2e;padding:8px 10px}.kchips button.on{background:#7a1f2e;color:#fff}.kk{font-style:normal;font-size:12px;border-radius:8px;padding:1px 8px;background:#e5d9c8;color:#3b2a22}.kk.kش{background:#f3c9cf}.kk.kن{background:#d6e4f5}.kk.kك{background:#d7ecd9}.kk.kت{background:#f8e7c4}.ksn{border-right-color:#7a1f2e}
 .kh{background:#2e6b3f;color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px}.kh b{font-size:19px;display:block}.kh span{font-size:14px;opacity:.9}.kt{display:inline-block;border-radius:10px;padding:3px 10px;font-size:13px;margin:6px 4px 0 0;color:#fff}.kt.f{background:#9b5a1e}.kt.e{background:#7a1f2e}.kt.w{background:#6b6b6b}
 .ks{font-size:20px;font-weight:700;color:#fff;background:#2e6b3f;border-radius:12px;padding:8px 12px;margin:14px 0 8px}.kss{font-weight:700;color:#2e6b3f;margin:10px 0 4px}
 .kr{background:rgba(255,255,255,.8);border-right:6px solid #2e6b3f;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:2}.kr .ref{display:inline-block;background:#2e6b3f;color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;margin-bottom:4px}.kr .in,.kr .cc{font-size:14px;opacity:.75;line-height:1.7}
@@ -133,39 +134,71 @@ const CM=['توت','بابه','هاتور','كيهك','طوبة','أمشير','�
 const kesc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const kiso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 async function kmonth(k){if(!KC[k]){const r=await fetch('cal-'+k+'.json');if(!r.ok)throw 0;KC[k]=await r.json()}return KC[k]}
-let KD=null,KM='d';
+let KD=null,KM='d',KY=null;const YMIN='2026-01-01',YMAX='2035-12-31';
+async function kyears(){if(!KY){const r=await fetch('cal-years.json');if(!r.ok)throw 0;KY=await r.json()}return KY}
+function kyd(Y,iso){const y=+iso.slice(0,4),i=Math.round((Date.UTC(y,+iso.slice(5,7)-1,+iso.slice(8,10))-Date.UTC(y,0,1))/864e5);return Y.y[y][i]}
+const kfnm=(Y,x)=>Y.n[x]=='عيد القيامة المجيد'?Y.n[x]:Y.n[x];
 const FN={'عيد البصخة':'عيد القيامة المجيد'},fn=x=>FN[x]||x;
 function kat(iso,mode){const today=kiso(new Date());KD=iso||KD||(today>=KMIN&&today<=KMAX?today:KMIN);if(mode)KM=mode;
-const tb='<div class="ktabs">'+[['d','اليوم'],['m','الشهر'],['f','الأعياد والأصوام']].map(x=>'<button data-m="'+x[0]+'"'+(KM==x[0]?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div>';
+const tb='<div class="ktabs">'+[['d','اليوم'],['m','الشهر'],['f','الأعياد والأصوام'],['s','القديسين']].map(x=>'<button data-m="'+x[0]+'"'+(KM==x[0]?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div>';
 if(KM=='f'){m.innerHTML=tb+'<div id="kb"></div>';ktabs();kfeasts();return}
-if(KM=='m'){m.innerHTML=tb+'<div class="kb"><button id="kp" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b id="kmt" style="flex:1;text-align:center"></b><button id="kn" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="kb"></div>';ktabs();
-const mv=n=>{const d=new Date(KD.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()+n);const x=kiso(d);if(x>=KMIN.slice(0,7)+'-01'&&x<=KMAX){KD=x;kat(KD)}};kp.onclick=()=>mv(-1);kn.onclick=()=>mv(1);kmonthView(KD.slice(0,7));return}
+if(KM=='s'){m.innerHTML=tb+'<div id="kb"></div>';ktabs();ksaints();return}
+if(KM=='m'){m.innerHTML=tb+'<div class="kb"><button id="kp" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div style="flex:1;text-align:center"><b id="kmt"></b><br><select id="kys" aria-label="السنة"></select></div><button id="kn" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="kb"></div>';ktabs();
+const mv=n=>{const d=new Date(KD.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()+n);const x=kiso(d);if(x>=YMIN&&x<=YMAX){KD=x;kat(KD)}};kp.onclick=()=>mv(-1);kn.onclick=()=>mv(1);kys.innerHTML=Array.from({length:10},(_,i)=>'<option>'+(2026+i)+'</option>').join('');kys.value=KD.slice(0,4);kys.onchange=()=>{KD=kys.value+KD.slice(4);kat(KD)};kmonthView(KD.slice(0,7));return}
 m.innerHTML=tb+'<div class="kb"><button id="kp" aria-label="اليوم السابق"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input type="date" id="kdp" min="'+KMIN+'" max="'+KMAX+'" value="'+KD+'"><button id="kn" aria-label="اليوم التالي"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="kb"></div>';ktabs();
 const mv=n=>{const d=new Date(KD+'T12:00:00');d.setDate(d.getDate()+n);const x=kiso(d);if(x>=KMIN&&x<=KMAX){KD=x;kat(KD)}};
 kp.onclick=()=>mv(-1);kn.onclick=()=>mv(1);kdp.onchange=()=>{if(kdp.value>=KMIN&&kdp.value<=KMAX){KD=kdp.value;kat(KD)}else kdp.value=KD};
 kday(KD)}
 function ktabs(){m.querySelectorAll('.ktabs button').forEach(b=>b.onclick=()=>kat(KD,b.dataset.m))}
-async function kmonthView(k){const box=document.getElementById('kb');box.innerHTML='<div class="note" style="text-align:center">جاري التحميل...</div>';let M;
-try{M=await kmonth(k)}catch(e){box.innerHTML='<div class="note" style="text-align:center">مش قادر أحمّل الشهر ده. جرّب تاني.</div>';return}
+async function kmonthView(k){const box=document.getElementById('kb');box.innerHTML='<div class="note" style="text-align:center">جاري التحميل...</div>';let Y;
+try{Y=await kyears()}catch(e){box.innerHTML='<div class="note" style="text-align:center">مش قادر أحمّل الشهر ده. جرّب تاني.</div>';return}
 if(KD.slice(0,7)!==k)return;
 const [y,mo]=k.split('-').map(Number),first=new Date(y,mo-1,1),n=new Date(y,mo,0).getDate(),today=kiso(new Date());
-const cs=new Set();Object.values(M).forEach(v=>{const c=v.c.split('/');cs.add(CM[c[1]-1]+' '+c[2])});
+const cs=new Set(),days=[];for(let d=1;d<=n;d++){const iso=k+'-'+String(d).padStart(2,'0'),v=kyd(Y,iso);days.push([iso,v]);cs.add(CM[v[1]-1]+' '+v[2])}
 kmt.textContent=first.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})+' - '+[...cs].join(' / ');
 let h='<div class="kg">'+['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map(x=>'<i class="kw">'+x.slice(0,3)+'</i>').join('');
 for(let i=0;i<first.getDay();i++)h+='<i></i>';
-for(let d=1;d<=n;d++){const iso=k+'-'+String(d).padStart(2,'0'),v=M[iso];if(!v){h+='<i></i>';continue}const c=v.c.split('/'),ev=(v.e||[]).length;
-h+='<button class="kc'+(v.f?' ff':v.w?' fw':'')+(ev?' fe':'')+(iso==today?' kto':'')+(iso==KD?' ksel':'')+'" data-i="'+iso+'"><b>'+d+'</b><small>'+(c[0]==1?c[0]+' '+CM[c[1]-1]:c[0])+'</small></button>'}
+days.forEach(([iso,v],i)=>{const d=i+1,ev=v.length-5;
+h+='<button class="kc'+(v[3]>=0?' ff':v[4]?' fw':'')+(ev>0?' fe':'')+(iso==today?' kto':'')+(iso==KD?' ksel':'')+'" data-i="'+iso+'"><b>'+d+'</b><small>'+(v[0]==1?v[0]+' '+CM[v[1]-1]:v[0])+'</small></button>'});
 h+='</div><div class="klg"><span class="kt e">عيد</span><span class="kt f">صوم</span><span class="kt w">صوم الأربعاء والجمعة</span></div><div id="kev"></div>';
 box.innerHTML=h;
-const evs=[];Object.keys(M).sort().forEach(i=>(M[i].e||[]).forEach(e=>evs.push([i,e])));
-kev.innerHTML=evs.map(x=>'<div class="kf" data-i="'+x[0]+'"><b>'+kesc(fn(x[1]))+'</b><span>'+new Date(x[0]+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</span></div>').join('');
-box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{KM='d';kat(b.dataset.i)})}
-async function kfeasts(){const box=document.getElementById('kb');box.innerHTML='<div class="note" style="text-align:center">جاري التحميل...</div>';let F;
-try{const r=await fetch('cal-feasts.json');if(!r.ok)throw 0;F=await r.json()}catch(e){box.innerHTML='<div class="note" style="text-align:center">مش قادر أحمّل الأعياد. جرّب تاني.</div>';return}
-const dd=(i,o)=>new Date(i+'T12:00:00').toLocaleDateString('ar-EG',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}),cp=c=>{const a=c.split('/');return +a[0]+' '+CM[a[1]-1]+' '+a[2]};
-const it=[];F.fasts.forEach(x=>it.push([x[1],'f',x]));F.feasts.forEach(x=>it.push([x[0],'e',x]));it.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:1);
-box.innerHTML='<div class="ks">الأعياد والأصوام (سبتمبر 2026 - أغسطس 2027)</div>'+it.map(x=>x[1]=='f'?'<div class="kf kff" data-i="'+x[2][1]+'"><b>'+kesc(x[2][0])+'</b><span>من '+dd(x[2][1],{day:'numeric',month:'long'})+' ('+cp(x[2][3])+')<br>إلى '+dd(x[2][2],{day:'numeric',month:'long'})+' ('+cp(x[2][4])+')</span></div>':'<div class="kf" data-i="'+x[2][0]+'"><b>'+kesc(fn(x[2][2]))+'</b><span>'+dd(x[2][0])+'<br>'+cp(x[2][1])+'</span></div>').join('');
-box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{KM='d';kat(b.dataset.i)})}
+const evs=[];days.forEach(([iso,v])=>v.slice(5).forEach(x=>evs.push([iso,Y.n[x]])));
+kev.innerHTML=evs.map(x=>'<div class="kf" data-i="'+x[0]+'"><b>'+kesc(x[1])+'</b><span>'+new Date(x[0]+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+'</span></div>').join('');
+box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>kopen(b.dataset.i))}
+function kopen(iso){if(iso>=KMIN&&iso<=KMAX){KM='d';kat(iso)}else{let t=document.getElementById('knt');if(!t){t=document.createElement('div');t.id='knt';t.className='note';t.style.cssText='text-align:center;background:#f6e3b4;border-radius:12px;padding:10px;margin:8px 0';document.getElementById('kb').prepend(t)}t.textContent='القراءات والسنكسار متاحة من سبتمبر 2026 إلى أغسطس 2027 بس. التاريخ ده فيه الأعياد والأصوام بس.'}}
+async function kfeasts(){const box=document.getElementById('kb');box.innerHTML='<div class="note" style="text-align:center">جاري التحميل...</div>';let Y;
+try{Y=await kyears()}catch(e){box.innerHTML='<div class="note" style="text-align:center">مش قادر أحمّل الأعياد. جرّب تاني.</div>';return}
+const yr=+(KD.slice(0,4));
+const dd=(i,o)=>new Date(i+'T12:00:00').toLocaleDateString('ar-EG',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}),cp=c=>c[0]+' '+CM[c[1]-1]+' '+c[2];
+const it=[];let cur=null;
+Object.keys(Y.y).forEach(yy=>Y.y[yy].forEach((v,i)=>{const iso=new Date(Date.UTC(+yy,0,1)+i*864e5).toISOString().slice(0,10);
+if(v[3]>=0){if(cur&&cur.n==v[3]&&cur.last==i+'-'+yy.slice(0)){}if(cur&&cur.n==v[3]&&cur.b){cur.b=iso;cur.cb=v}else{cur={n:v[3],a:iso,b:iso,ca:v,cb:v};cur.run=1;it.push([iso,'f',cur])}}else cur=null;
+v.slice(5).forEach(x=>it.push([iso,'e',[Y.n[x],iso,v]]))}));
+const mine=it.filter(x=>x[1]=='e'?x[0].slice(0,4)==yr:(x[2].a.slice(0,4)==yr||x[2].b.slice(0,4)==yr||(x[2].a.slice(0,4)<yr&&x[2].b.slice(0,4)>yr))).filter(x=>!(x[1]=='f'&&Y.n[x[2].n]=='أسبوع البصخة'));
+mine.sort((a,b)=>(x=>x(a)<x(b)?-1:x(a)>x(b)?1:a[1]<b[1]?-1:1)(t=>t[1]=='f'?t[2].a:t[0]));
+const ei=dd(Y.e[yr],{weekday:'long',day:'numeric',month:'long'});
+let h='<div class="kh"><b>'+yr+'</b><span>عيد القيامة المجيد: '+ei+' ('+cp(kyd(Y,Y.e[yr]))+')</span><div style="margin-top:6px"><select id="kys2" aria-label="السنة" style="font:inherit;padding:6px 10px;border-radius:10px">'+Array.from({length:10},(_,i)=>'<option'+(2026+i==yr?' selected':'')+'>'+(2026+i)+'</option>').join('')+'</select></div></div>';
+h+=mine.map(x=>{if(x[1]=='f'){const r=x[2];return '<div class="kf kff" data-i="'+r.a+'"><b>'+kesc(Y.n[r.n])+'</b><span>من '+dd(r.a,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+cp(r.ca)+')<br>إلى '+dd(r.b,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' ('+cp(r.cb)+')</span></div>'}
+return '<div class="kf" data-i="'+x[0]+'"><b>'+kesc(x[2][0])+'</b><span>'+dd(x[0])+'<br>'+cp(x[2][2])+'</span></div>'}).join('');
+box.innerHTML=h;kys2.onchange=()=>{KD=kys2.value+'-'+(KD.slice(5)||'01-01');kfeasts()};
+box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>kopen(b.dataset.i))}
+let KS=null,KSM=1;
+const KSK={'ش':'شهيد','ن':'نياحة','ك':'تكريس','ت':'تذكار','خ':'مناسبة'};
+const knorm=x=>x.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+async function ksaints(){const box=document.getElementById('kb');box.innerHTML='<div class="note" style="text-align:center">جاري التحميل...</div>';let Y;
+try{if(!KS){const r=await fetch('cal-saints.json');if(!r.ok)throw 0;KS=await r.json()}Y=await kyears()}catch(e){box.innerHTML='<div class="note" style="text-align:center">مش قادر أحمّل القديسين. جرّب تاني.</div>';return}
+const win={};for(let d=new Date(KMIN+'T12:00:00');kiso(d)<=KMAX;d.setDate(d.getDate()+1)){const iso=kiso(d),v=kyd(Y,iso);win[v[0]+'/'+v[1]]=iso}
+box.innerHTML='<input id="kq" type="search" placeholder="ابحث باسم القديس..." style="width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:2px solid #7a1f2e;font:inherit;padding:0 12px;margin-bottom:8px"><div class="kchips" id="kch"></div><div id="kl"></div>';
+kch.innerHTML=CM.map((n,i)=>'<button data-m="'+(i+1)+'">'+n+'</button>').join('');
+const draw=()=>{const q=knorm(kq.value);let rows,sh;kch.querySelectorAll('button').forEach(b=>b.classList.toggle('on',!q&&+b.dataset.m==KSM));
+if(q){rows=KS.filter(r=>knorm(r[3]).replace('من بطاركه الكرازه المرقسيه','').includes(q));sh=1}else{rows=KS.filter(r=>r[0]==KSM)}
+let h=q?'<div class="note">'+rows.length+' نتيجة</div>':'';let last='';
+rows.forEach(r=>{const key=r[0]+'/'+r[1];const dk=r[1]+' '+CM[r[0]-1];const gi=win[r[1]+'/'+r[0]];
+if(!q&&key!=last){h+='<div class="ks" style="font-size:16px;background:#7a1f2e">'+dk+(gi?' - '+new Date(gi+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'}):'')+'</div>';last=key}
+h+='<div class="kf ksn" data-i="'+(gi||'')+'"><b>'+kesc(r[3])+'</b><span><i class="kk k'+r[2]+'">'+KSK[r[2]]+'</i> '+(q?dk+(gi?' - '+new Date(gi+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):''):'')+'</span></div>'});
+kl.innerHTML=h||'<div class="note" style="text-align:center">مفيش نتائج</div>';
+kl.querySelectorAll('.ksn').forEach(b=>b.onclick=()=>{if(b.dataset.i){KM='d';kat(b.dataset.i)}})};
+kch.querySelectorAll('button').forEach(b=>b.onclick=()=>{KSM=+b.dataset.m;kq.value='';draw()});kq.oninput=draw;draw()}
 async function kday(iso){const box=document.getElementById('kb');box.innerHTML='<div class="note" style="text-align:center">جاري التحميل...</div>';let v;
 try{v=(await kmonth(iso.slice(0,7)))[iso]}catch(e){box.innerHTML='<div class="note" style="text-align:center">مش قادر أحمّل اليوم ده. جرّب تاني.</div>';return}
 if(KD!==iso)return;
