@@ -59,6 +59,19 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:10px 6px;
 .chip{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;margin:4px 0 0 6px}
 .cPDF{background:#c0392b}.cPPT{background:#d9822b}.cWord{background:#2f6fb5}.chip small{font-weight:400;opacity:.9}
 .wi{background:rgba(255,255,255,.75);border-right:6px solid var(--c);border-radius:14px;padding:10px 12px;margin-bottom:10px}.wi b{font-size:18px}
+/* slim */
+header{padding:7px 12px}header h1{font-size:18px}header button{font-size:16px;padding:3px 10px}main{padding:10px}
+.card{padding:9px 12px;margin-bottom:8px;border-radius:12px}.tile b{font-size:18px}.tile span{font-size:13px}
+.tabs button{padding:7px}.tabs{margin-bottom:8px}.ktabs button{padding:6px 4px}.ktabs{margin-bottom:8px}
+.kb button{flex:0 0 38px;height:38px;font-size:18px}.kb input{height:38px}.kb{margin-bottom:8px}
+.kh{padding:8px 12px;margin-bottom:8px}.kd>summary{padding:8px 12px;font-size:18px}.kd.kin>summary{font-size:16px}.kd{margin:7px 0}
+.kc{min-height:44px;padding:3px 0}.ks{padding:6px 12px;margin:10px 0 6px}.ksb{padding:8px 12px;margin:8px 0}.kopen{padding:9px}
+.wkh{padding:6px 10px;margin-bottom:8px}.wkh button{flex:0 0 36px;height:36px}.wkh b{font-size:18px}
+.wkc>h3,.dy>h3{padding:5px 12px;font-size:17px}.wkc{margin-bottom:8px}.wkc .bd{padding:8px 12px}.dc{margin:6px;padding:6px 10px}.dy{margin-bottom:8px}
+.wsp{padding:10px;margin-bottom:8px}.wi{padding:6px 10px;margin-bottom:5px}.sb{padding:9px 12px;margin-bottom:8px}.sum div{padding:5px}.sum b{font-size:18px}
+.grp>h2{padding:8px 12px}.grp{margin-bottom:12px}.num{min-width:36px;height:36px;font-size:18px}.res{padding:7px 10px}.amin{margin:10px 4px 4px}
+/* side by side */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}.dgrid .dy{margin-bottom:0}.dgrid .dy>h3{font-size:16px;padding:5px 8px}.dgrid .dc{margin:5px;padding:5px 7px}.dgrid .dc .les{font-size:16px;line-height:1.5}.dgrid .dc .plc,.dgrid .sl .plc{font-size:14px}.dgrid .dc .tm,.dgrid .sl .tm{font-size:13px}.dgrid .sl b{font-size:15px}.dgrid .sl .les{font-size:16px}.dgrid .dl{font-size:13px}.dgrid .bt{font-size:11px;padding:0 6px}.dgrid .rfw{padding:4px 6px 0}.dgrid .rf{font-size:12px;padding:1px 8px;color:#fff;border-radius:9px;display:inline-block}
 </style></head><body>
 <header><button id="back" style="display:none">→</button><h1 id="t">برنامج الخدمة</h1></header><main id="m"></main>
 <script>
@@ -233,7 +246,7 @@ const WORDS=[{"id": "serv", "title": "الخدمة والخادم", "color": "#b
 function words(){m.innerHTML=WORDS.map((t,n)=>`<button class="card tile" data-n="${n}" style="background:${t.color}"><b style="color:#fff">${t.title}</b><span style="color:#fff">${t.items.length} موضوع - ${t.items.reduce((a,i)=>a+i.files.length,0)} ملف</span></button>`).join('');
 m.querySelectorAll('.tile').forEach(e=>e.onclick=()=>{const t=WORDS[e.dataset.n];go(()=>wtopic(t),t.title)})}
 function wtopic(t){document.documentElement.style.setProperty('--wine',t.color);m.innerHTML=t.items.map(i=>`<div class="wi" style="--c:${t.color}"><b>${i.t}</b><div>${i.files.map(f=>`<a class="chip c${f.k}" href="${f.f.startsWith('http')?f.f:f.f}" download>${f.k=='Word'?'Word':f.k}<small>${f.p?f.p+(f.k=='PPT'?' شريحة':' صفحة')+' - ':''}${f.mb} ${f.u}</small></a>`).join('')}${i.note?`<div class="meta">${i.note}</div>`:''}</div></div>`).join('')}
-const SUBS=[{id:'wk',title:'المنهج',sub:'درس كل جمعة لثالثة ورابعة ب ومكان الخدمة',color:'#1f6f8b',f:()=>wk()},{id:'wkd',title:'المنهج التفصيلي',sub:'أولاد وبنات: المكان والساعة وإيه اللي بياخدوه كل جمعة',color:'#c0504d',f:()=>wkd()},{id:'map',title:'الخريطة الذهنية',sub:'كل الخدام مع أمنائهم وفصولهم في صفحة واحدة',color:'#2e8b57',f:mindmap},{id:'dist',title:'توزيع الخدام والأمناء',sub:'الأمين المساعد وخدام كل فصل - 3 ب و 4 ب',color:'#d98a12',f:dist},{id:'tree',title:'الهيكل (شجرة)',sub:'الأسرة ← السنة ← الأمين ← الفصول والخدام',color:'#7a1f2e',f:tree}];
+const SUBS=[{id:'wk',title:'المنهج',sub:'درس كل جمعة لثالثة ورابعة ب ومكان الخدمة',color:'#1f6f8b',f:()=>wk()},{id:'wka',title:'المنهج الشامل',sub:'المنهج والتفصيلي مع بعض: الدرس والمرجع والمكان والساعة (تجربة)',color:'#2e8b57',f:()=>wka()},{id:'wkd',title:'المنهج التفصيلي',sub:'أولاد وبنات: المكان والساعة وإيه اللي بياخدوه كل جمعة',color:'#c0504d',f:()=>wkd()},{id:'map',title:'الخريطة الذهنية',sub:'كل الخدام مع أمنائهم وفصولهم في صفحة واحدة',color:'#2e8b57',f:mindmap},{id:'dist',title:'توزيع الخدام والأمناء',sub:'الأمين المساعد وخدام كل فصل - 3 ب و 4 ب',color:'#d98a12',f:dist},{id:'tree',title:'الهيكل (شجرة)',sub:'الأسرة ← السنة ← الأمين ← الفصول والخدام',color:'#7a1f2e',f:tree}];
 function fam(){m.innerHTML=SUBS.map((x,n)=>`<button class="card tile" data-n="${n}" style="background:${x.color}"><b style="color:#fff">${x.title}</b><span style="color:#fff">${x.sub}</span></button>`).join('')+'<div class="note" style="text-align:center;opacity:.7">أقسام أخرى هتتضاف هنا</div>';
 m.querySelectorAll('.tile').forEach(e=>e.onclick=()=>{const x=SUBS[e.dataset.n];go(x.f,x.title)})}
 const AM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];const AD=s=>String(s).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
@@ -259,17 +272,18 @@ let h='';if(w.sp){h=wkSp(w)}else{if(w.bn)h+=`<div class="wbn">${w.bn}</div>`;
 [['ثالثة ب','#e08a1e',w.a,w.p3],['رابعة ب','#6b3fa0',w.b,w.p4]].forEach(x=>{const bi=x[2][0]=='دراسة الكتاب المقدس';h+=`<div class="wkc" style="--c:${x[1]}"><h3><span>${x[0]}</span>${wkPl(x[3])}</h3><div class="bd"${bi?' style="background:#f9f2a0"':''}><div class="ls">${x[2][0]}</div>${x[2][1]?`<span class="rf">${x[2][1]}</span>`:''}</div></div>`})}
 wkFrame(W,i,wk,'المنهج',h,x=>x.sp?x.sp:`ثالثة: ${x.a[0]} (${x.p3})<br>رابعة: ${x.b[0]} (${x.p4})`)}
 function wkSl(s){return `<div class="sl"><span class="tm">${s.t}</span><b>${s.a}</b>${s.l?'<div class="les">'+s.l+'</div>':''}<div class="plc">${s.pl}</div></div>`}
-function wkY(nm,col,y){const bib=y.k=='c'?y.les=='دراسة الكتاب المقدس':y.s[1].a=='دراسة الكتاب';let h=`<div class="dy" style="--c:${col}"><h3><span>${nm}</span>${bib?'<i class="bt">دراسة الكتاب</i>':''}</h3>`;
+function wkY(nm,col,y,rf){const bib=y.k=='c'?y.les=='دراسة الكتاب المقدس':y.s[1].a=='دراسة الكتاب';let h=`<div class="dy" style="--c:${col}"><h3><span>${nm}</span>${bib?'<i class="bt">دراسة الكتاب</i>':''}</h3>`;if(rf)h+=`<div class="rfw"><span class="rf" style="background:${col}">${rf}</span></div>`;
 const card=(cl,lab,inner)=>`<div class="dc ${cl}"><div class="dl">${lab}</div>${inner}</div>`;
 const gshow=`<div class="les">${y.gs}</div>`;
 if(y.k=='c'){const cb=(pl,t)=>`<div class="les">${y.les}</div><div class="plc">${pl}</div><div class="tm">${t}</div>`;
 h+=card('gb','أولاد',cb('نادي الأرمن','من 11:30 إلى 1:00'))+card('gg','بنات',y.gs?gshow:cb('نادي مارجرجس','من 12:00 إلى 1:00'))}
 else{const sl=y.s.map(wkSl).join('');h+=y.gs?card('gc','أولاد',sl)+card('gg','بنات',gshow):card(bib?'gy':'gc','أولاد وبنات',sl)}
 return h+'</div>'}
-function wkd(i){const W=D.dt,t=wkToday();if(i==null){i=W.findIndex(w=>w.d>=t);if(i<0)i=W.length-1}const w=W[i];
-let h=wkNote(w);if(w.sp)h+=wkSp(w);else{h+=wkY('ثالثة ب','#e08a1e',w.y3)+wkY('رابعة ب','#6b3fa0',w.y4)}
+function wka(i){return wkd(i,true)}
+function wkd(i,full){const W=D.dt,t=wkToday();if(i==null){i=W.findIndex(w=>w.d>=t);if(i<0)i=W.length-1}const w=W[i];
+let h=wkNote(w);if(w.sp)h+=wkSp(w);else{const r3=full?D.wk[i].a[1]:'',r4=full?D.wk[i].b[1]:'';h+='<div class="dgrid">'+wkY('ثالثة ب','#e08a1e',w.y3,r3)+wkY('رابعة ب','#6b3fa0',w.y4,r4)+'</div>'}
 const nm=y=>y.k=='c'?y.les:(y.s[1].l||y.s[1].a);
-wkFrame(W,i,wkd,'المنهج التفصيلي',h,x=>x.sp?x.sp:`ثالثة: ${nm(x.y3)} (${x.y3.k=='c'?'نادي':'كنيسة'})<br>رابعة: ${nm(x.y4)} (${x.y4.k=='c'?'نادي':'كنيسة'})`)}
+wkFrame(W,i,full?wka:wkd,full?'المنهج الشامل':'المنهج التفصيلي',h,x=>x.sp?x.sp:`ثالثة: ${nm(x.y3)} (${x.y3.k=='c'?'نادي':'كنيسة'})<br>رابعة: ${nm(x.y4)} (${x.y4.k=='c'?'نادي':'كنيسة'})`)}
 function dist(){m.innerHTML=`<button class="card tile k3" id="k3"><b>الصف الثالث الابتدائي - 3 ب</b><span>14 فصل - 26 خادم - 90 مخدوم</span></button>
 <button class="card tile k4" id="k4"><b>الصف الرابع الابتدائي - 4 ب</b><span>14 فصل - 23 خادم - 102 مخدوم</span></button>`;
 k3.onclick=()=>go(()=>grade('3b'),'3 ب');k4.onclick=()=>go(()=>grade('4b'),'4 ب')}
@@ -294,6 +308,6 @@ am.forEach(a=>{const rs=D[k].filter(c=>c.amin==a);out+=`<div class="res" style="
 r.innerHTML=out||'<div class="note" style="text-align:center">مفيش نتيجة</div>'}}
 (async()=>{const pc=sessionStorage.getItem('pc');if(pc){try{await unlock(pc)}catch(e){}}
 const h=location.hash.slice(1);
-if(h=='words')go(words,'كلمات جاهزة');else if(h.startsWith('w:')){const t=WORDS[+h.slice(2)];stack=[[words,'كلمات جاهزة']];go(()=>wtopic(t),t.title)}else if(h=='mass')go(SCHEDULES.length==1?()=>sched(SCHEDULES[0]):mass,'مواعيد القداسات');else if(h=='mass1'){stack=[[mass,'مواعيد القداسات']];go(()=>sched(SCHEDULES[0]),'مواعيد القداسات')}else if(h=='kat'||h.startsWith('kat:'))go(()=>{const q=h.slice(4).split(':');return kat(q[0]||null,q[1])},'القطمارس والسنكسار');else if(h=='wkd'||h.startsWith('wkd:'))need(()=>{stack=[[fam,'أسرة تلاميذ 2026/2027']];const j=h.length>4?D.dt.findIndex(w=>w.d==h.slice(4)):-1;go(()=>wkd(j<0?null:j),'المنهج التفصيلي')});else if(h=='wk'||h.startsWith('wk:'))need(()=>{stack=[[fam,'أسرة تلاميذ 2026/2027']];const j=h.length>3?D.wk.findIndex(w=>w.d==h.slice(3)):null;go(()=>wk(j<0?null:j),'المنهج')});else if(h=='fam')go(fam,'أسرة تلاميذ 2026/2027');else if(h=='map'){stack=[[fam,'أسرة تلاميذ 2026/2027']];go(mindmap,'الخريطة الذهنية')}else if(h=='mapsvg'){document.querySelector('header').style.display='none';document.querySelector('main').style.cssText='padding:0;max-width:none;margin:0';m.innerHTML=mmSvg()}else if(h=='tree'){stack=[[fam,'أسرة تلاميذ 2026/2027']];go(tree,'الهيكل (شجرة)')}else if(h=='dist'){stack=[[fam,'أسرة تلاميذ 2026/2027']];go(dist,'توزيع الخدام والأمناء')}else if(h=='3b'||h=='4b'){stack=[[fam,'أسرة تلاميذ 2026/2027'],[dist,'توزيع الخدام والأمناء']];go(()=>grade(h),L[h])}else show();
+if(h=='words')go(words,'كلمات جاهزة');else if(h.startsWith('w:')){const t=WORDS[+h.slice(2)];stack=[[words,'كلمات جاهزة']];go(()=>wtopic(t),t.title)}else if(h=='mass')go(SCHEDULES.length==1?()=>sched(SCHEDULES[0]):mass,'مواعيد القداسات');else if(h=='mass1'){stack=[[mass,'مواعيد القداسات']];go(()=>sched(SCHEDULES[0]),'مواعيد القداسات')}else if(h=='kat'||h.startsWith('kat:'))go(()=>{const q=h.slice(4).split(':');return kat(q[0]||null,q[1])},'القطمارس والسنكسار');else if(h=='wka'||h.startsWith('wka:'))need(()=>{stack=[[fam,'أسرة تلاميذ 2026/2027']];const j=h.length>4?D.dt.findIndex(w=>w.d==h.slice(4)):-1;go(()=>wka(j<0?null:j),'المنهج الشامل')});else if(h=='wkd'||h.startsWith('wkd:'))need(()=>{stack=[[fam,'أسرة تلاميذ 2026/2027']];const j=h.length>4?D.dt.findIndex(w=>w.d==h.slice(4)):-1;go(()=>wkd(j<0?null:j),'المنهج التفصيلي')});else if(h=='wk'||h.startsWith('wk:'))need(()=>{stack=[[fam,'أسرة تلاميذ 2026/2027']];const j=h.length>3?D.wk.findIndex(w=>w.d==h.slice(3)):null;go(()=>wk(j<0?null:j),'المنهج')});else if(h=='fam')go(fam,'أسرة تلاميذ 2026/2027');else if(h=='map'){stack=[[fam,'أسرة تلاميذ 2026/2027']];go(mindmap,'الخريطة الذهنية')}else if(h=='mapsvg'){document.querySelector('header').style.display='none';document.querySelector('main').style.cssText='padding:0;max-width:none;margin:0';m.innerHTML=mmSvg()}else if(h=='tree'){stack=[[fam,'أسرة تلاميذ 2026/2027']];go(tree,'الهيكل (شجرة)')}else if(h=='dist'){stack=[[fam,'أسرة تلاميذ 2026/2027']];go(dist,'توزيع الخدام والأمناء')}else if(h=='3b'||h=='4b'){stack=[[fam,'أسرة تلاميذ 2026/2027'],[dist,'توزيع الخدام والأمناء']];go(()=>grade(h),L[h])}else show();
 })();
 </script></body></html>
